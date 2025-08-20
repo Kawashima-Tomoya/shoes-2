@@ -1,103 +1,63 @@
-import Image from "next/image";
+import ProductCard from "@/components/ProductCard";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const sneakers = [
+    {
+      name: "Nike SB Dunk LOW",
+      brand: "Nike",
+      price: "¥18,700",
+      description: "NIKE SBとは「NIKE スケート(S)ボーディング(B)」の略。Dunkはナイキを代表する定番スニーカーの一つです。よくプロスケートボーダー、スケートブランドなどとのコラボモデルが展開されています。奇抜で個性的なデザインが多く、スケートボードだけでなく、ストリートファッションのアイコンとしても人気。特にSB DUNKは、スニーカーヘッズの間で非常に人気が高い。",
+      image: "sb.jpg"
+    },
+    {
+      name: "Adidas Samba OG",
+      brand: "Adidas",
+      price: "¥15,950",
+      description: "SAMBAはここ数年人気が絶えない、アディダスを代表する王道のスニーカーモデル。（元々はサッカーシューズ）ファッショニスタが一足は持っていると言われるほど人気で、薄型でキレイめなシルエットは、カジュアルスタイルから、ドレスまであらゆるアイテムと相性抜群です。足の形状に合わせた巧みな曲線のシルエットと、グリップ力の高いラバーアウトソールによる歩きやすさも人気の要因となっています。",
+      image: "samba.jpg"
+    },
+    {
+      name: "New Balance 2002R",
+      brand: "New Balance",
+      price: "¥19,800",
+      description: "ニューバランスの2002Rとは、2010年にリリースのMADE IN USAモデル「2002」のアッパーと、「860V2」のソールを組み合わせたアジア製のハイブリッドモデルです。ソールには、優れた衝撃吸収性とエナジーリターンをもたらす弾性、そして耐久性も兼ね備えた革新的なミッドソール素材であるN-ERGY(エナジー)と、ほぼ100%の衝撃吸収性と反発弾性を兼ね備えたクッションニング素材のABSORB(アブゾーブ)を組み合わせたものを搭載しており、履き心地はすこぶる良い。",
+      image: "2002r.jpeg"
+    },
+    {
+      name: "PUMA SPEEDCAT",
+      brand: "PUMA",
+      price: "¥15,400",
+      description: "SPEEDCATはレーシングシューズを着想源に1999年に誕生し、今再び世界中のファッショニスタから熱視線が注がれているモデル。2025年の薄型人気を象徴する存在であり、バレンシアガとのコラボモデルも大きな話題を呼びました。日本国内でも在庫が品薄で、発売すれば即完売となるカラーもあるほどの人気ぶりで、「今年の顔」と言っても過言ではありません。高級感のあるレザーとスウェード素材を採用したコンパクトなシルエットが特徴で、どんなスタイルに投入しても最旬のこなれたバランスを生み出してくれます。",
+      image: "puma.jpg"
+    },
+    {
+      name: "Salomon XT-6 GORE-TEX",
+      brand: "Salomon",
+      price: "¥15,400",
+      description: "XT-6はブランドを代表するアイコンモデル。2013年にトレイルシューズとして開発されたアイテムをファッションアイテム寄りのデザインに復刻販売したのが現在のXT-6です。オリジナルの通常モデルに加え、悪天候にも対応可能のGTX(ゴアテックス)も非常に人気で、高い機能性・履き心地とデザイン性が最大の魅力です。ノームコアやゴープコア、テックスタイルなどのトレンドと相性がよく、タウンユースでも愛用されています",
+      image: "salo.jpg"
+    }
+  ];
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-7xl mx-auto px-8 py-16">
+        <header className="text-center mb-16">
+          <h1 className="text-3xl md:text-4xl font-light text-gray-900 mb-4">
+            独断と偏見にまみれた、トレンド・定番スニーカーの紹介
+          </h1>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            ハイテクスニーカーが好まれていた2010年代に対し、近年はレトロなスニーカーに注目が集まる傾向にある。
+            各ブランド1個のみ選定
+          </p>
+        </header>
+
+        <main className="max-w-6xl mx-auto space-y-8">
+          {sneakers.map((sneaker, index) => (
+            <ProductCard key={index} product={sneaker} />
+          ))}
+        </main>
+      </div>
     </div>
   );
 }
